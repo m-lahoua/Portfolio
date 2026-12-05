@@ -1,33 +1,43 @@
 import { profile, featured, others, skills, timeline, certifications, languages } from "./data";
 
-// The 21 hand landmarks that MediaPipe detects, drawn as an animated graphic.
-const points = [
-  [150, 340], [105, 310], [75, 270], [55, 232], [35, 200],
-  [112, 215], [98, 160], [90, 120], [84, 82],
-  [150, 205], [150, 142], [150, 98], [150, 55],
-  [187, 213], [198, 156], [205, 116], [210, 78],
-  [220, 235], [240, 194], [254, 164], [267, 134],
-];
-const bones = [
-  [0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16],
-  [13, 17], [0, 17], [17, 18], [18, 19], [19, 20],
-];
-const CURRENT_YEAR = new Date().getFullYear();
+// Animated data pipeline: sources -> transform -> warehouse -> dashboard.
+function Pipeline() {
+  const flows = [
+    "M70 62 C70 100 180 90 180 122",
+    "M180 62 L180 122",
+    "M290 62 C290 100 180 90 180 122",
+    "M180 170 L180 208",
+    "M180 256 L180 288",
+  ];
+  const boxes = [
+    { x: 25, y: 22, w: 90, label: "CSV", tone: "c2" },
+    { x: 135, y: 22, w: 90, label: "Excel", tone: "c3" },
+    { x: 245, y: 22, w: 90, label: "SQL", tone: "c4" },
+    { x: 100, y: 126, w: 160, label: "Transform", tone: "c1" },
+    { x: 100, y: 212, w: 160, label: "Warehouse", tone: "c2" },
+  ];
+  const bars = [30, 48, 38, 66, 54, 80];
+  const tones = ["c1", "c2", "c3", "c4"];
 
-function Hand() {
   return (
-    <svg className="hand" viewBox="0 0 300 380" aria-hidden="true">
-      {bones.map(([a, b], i) => (
-        <line key={i} x1={points[a][0]} y1={points[a][1]} x2={points[b][0]} y2={points[b][1]}
-          pathLength={1} style={{ animationDelay: `${i * 60}ms` }} />
+    <svg className="pipeline" viewBox="0 0 360 410" role="img" aria-label="Data pipeline from sources to dashboard">
+      {flows.map((d) => <path key={d} className="flow" d={d} />)}
+      {boxes.map((b) => (
+        <g key={b.label} className={b.tone}>
+          <rect className="node" x={b.x} y={b.y} width={b.w} height={40} rx={12} />
+          <text x={b.x + b.w / 2} y={b.y + 25}>{b.label}</text>
+        </g>
       ))}
-      {points.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={6} style={{ animationDelay: `${i * 60}ms` }} />
+      <rect className="screen" x={60} y={292} width={240} height={104} rx={16} />
+      {bars.map((h, i) => (
+        <rect key={i} className={`bar ${tones[i % 4]}`} x={84 + i * 34} y={384 - h} width={22} height={h} rx={5}
+          style={{ animationDelay: `${i * 180}ms` }} />
       ))}
     </svg>
   );
 }
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 function Tags({ items }: { items: string[] }) {
   return (
@@ -63,6 +73,20 @@ export default function Home() {
       </header>
 
       <main id="top">
+        {/* Tells search engines who this page is about. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: profile.name,
+              jobTitle: profile.role,
+              email: `mailto:${profile.email}`,
+              sameAs: [profile.github, profile.linkedin],
+            }),
+          }}
+        />
         <section className="wrap hero">
           <div>
             <p className="role">{profile.role}</p>
@@ -73,7 +97,7 @@ export default function Home() {
               <a className="button ghost" href="#contact">Contact me</a>
             </div>
           </div>
-          <Hand />
+          <Pipeline />
         </section>
 
         <section id="about" className="wrap about reveal">
@@ -91,13 +115,16 @@ export default function Home() {
           <h2>Projects</h2>
           {featured.map((p) => (
             <article key={p.title} className="card feature reveal">
-              <div>
+              <div className="shot">
+                {p.image ? <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" /> : <span>{p.title}</span>}
+              </div>
+              <div className="body">
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
                 <Tags items={p.tags} />
+                <p className="result">{p.result}</p>
                 <CodeLink href={p.link} title={p.title} />
               </div>
-              <p className="result">{p.result}</p>
             </article>
           ))}
           <div className="grid">
@@ -153,7 +180,7 @@ export default function Home() {
 
         <section id="contact" className="wrap contact reveal">
           <h2>Let&apos;s work together</h2>
-          <p>I&apos;m looking for a PFE in AI or Data Science.</p>
+          <p>I&apos;m looking for a PFE in Data Engineering or Data Analysis.</p>
           <div className="actions">
             <a className="button" href={`mailto:${profile.email}`}>Email me</a>
             <a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -163,9 +190,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="wrap muted">
-  ©     {CURRENT_YEAR} {profile.name}
-      </footer>
+      <footer className="wrap muted"> {CURRENT_YEAR} {profile.name} </footer>
     </>
   );
 }

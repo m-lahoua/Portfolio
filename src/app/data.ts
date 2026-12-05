@@ -2,13 +2,13 @@
 
 export const profile = {
   name: "Mohammed Lahoua",
-  role: "AI & Data Science",
-  headline: "I build systems that turn raw data into decisions.",
+  role: "Data Engineering & Analytics",
+  headline: "I turn messy data into clear, reliable insights.",
   intro:
-    "Master's student in Intelligent Processing Systems in Rabat, working across computer vision, machine learning and data engineering. Looking for a PFE internship.",
+    "Master's student in Rabat building ETL pipelines, data warehouses and analytics dashboards. Looking for a PFE internship in data engineering or data analysis.",
   about: [
     "I'm studying Intelligent Processing Systems at the Faculty of Science in Rabat, after a Bachelor's in Big Data and AI and a DUT in Computer Systems and Networks.",
-    "That mix lets me work end to end: design the database, build the pipeline, train the model and put it into a working application.",
+    "I enjoy the whole data journey: cleaning raw sources, modeling the database, building the pipeline and presenting results people can use. I also work with machine learning and computer vision.",
   ],
   // Add a photo later: put it in the "public" folder and write "/photo.jpg" here.
   photo: "",
@@ -19,20 +19,13 @@ export const profile = {
 
 export const featured = [
   {
-    title: "Arabic Sign Language Recognition",
-    summary:
-      "Real-time recognition of 45 Arabic sign classes from a webcam, using a 108-feature description of hand geometry and a Random Forest classifier.",
-    result:
-      "99.89% baseline accuracy on 2,250 images. Cross-person testing showed a drop to 53% on unseen signers, so I proposed a user-enrollment step.",
-    tags: ["Python", "OpenCV", "MediaPipe", "scikit-learn"],
-    link: "https://github.com/m-lahoua/MediaPipe-Arabic-Sign-Language-Classifier",
-  },
-  {
     title: "Library Management & Business Intelligence",
     summary:
       "Merged French and Arabic university library catalogs into one normalized database, with a web app for daily operations and an analytics dashboard.",
     result: "About 25,000 books, 10 tables in 3NF and 7 key indicators.",
     tags: ["Python", "Flask", "SQLite", "ETL"],
+    // Put the file in public/projects and write "/projects/library.png"
+    image: "",
     link: "https://github.com/m-lahoua/sigb-library-bi",
   },
   {
@@ -41,24 +34,35 @@ export const featured = [
       "A digital work environment for EST Salé: course files, announcements, real-time messaging and email notifications, built as microservices.",
     result: "Role-based access and an AI assistant that runs locally, with no external AI API.",
     tags: ["FastAPI", "React", "Keycloak", "MinIO", "Docker", "Ollama"],
+    image: "",
     link: "https://github.com/m-lahoua/Digital-Work-Space",
+  },
+  {
+    title: "Arabic Sign Language Recognition",
+    summary:
+      "Real-time recognition of 45 Arabic sign classes from a webcam, using a 108-feature description of hand geometry and a Random Forest classifier.",
+    result:
+      "99.89% baseline accuracy on 2,250 images. Cross-person testing showed a drop to 53% on unseen signers, so I proposed a user-enrollment step.",
+    tags: ["Python", "OpenCV", "MediaPipe", "scikit-learn"],
+    image: "",
+    link: "https://github.com/m-lahoua/MediaPipe-Arabic-Sign-Language-Classifier",
   },
 ];
 
 export const others = [
-  {
-    title: "Bank Loan Prediction",
-    summary:
-      "Compared Logistic Regression, Random Forest and XGBoost, handled class imbalance with SMOTE and deployed the model as a web app. Peak accuracy 78.9%.",
-    tags: ["scikit-learn", "XGBoost", "Flask"],
-    link: "https://github.com/m-lahoua/Predictive-Model-for-Bank-Loans_v2",
-  },
   {
     title: "LinkedIn Profiles Data Warehouse",
     summary:
       "Built a data warehouse of LinkedIn profiles from Rabat: cleaned and loaded the data with Talend into a PostgreSQL star schema, analyzed it with SQL and visualized it in Tableau.",
     tags: ["Talend", "PostgreSQL", "SQL", "Tableau"],
     link: "",
+  },
+  {
+    title: "Bank Loan Prediction",
+    summary:
+      "Compared Logistic Regression, Random Forest and XGBoost, handled class imbalance with SMOTE and deployed the model as a web app. Peak accuracy 78.9%.",
+    tags: ["scikit-learn", "XGBoost", "Flask"],
+    link: "https://github.com/m-lahoua/Predictive-Model-for-Bank-Loans_v2",
   },
   {
     title: "Smart Traffic Light",
@@ -77,9 +81,9 @@ export const others = [
 ];
 
 export const skills = [
-  { group: "AI & Machine Learning", items: ["Computer Vision", "Feature Engineering", "scikit-learn", "XGBoost", "OpenCV", "MediaPipe"] },
-  { group: "Data", items: ["ETL pipelines", "Data warehousing", "Talend", "Power BI", "Pandas", "NumPy"] },
+  { group: "Data", items: ["ETL pipelines", "Data warehousing", "Talend", "Power BI", "Tableau", "Pandas", "NumPy"] },
   { group: "Databases", items: ["SQL", "PostgreSQL", "SQLite", "MongoDB", "MinIO"] },
+  { group: "AI & Machine Learning", items: ["Computer Vision", "Feature Engineering", "scikit-learn", "XGBoost", "OpenCV", "MediaPipe"] },
   { group: "Programming & Tools", items: ["Python", "Flask", "Linux", "Docker", "Keycloak", "Git"] },
 ];
 
