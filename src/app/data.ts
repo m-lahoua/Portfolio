@@ -1,0 +1,99 @@
+// All the text on your site lives here. Edit this file to change content.
+
+export const profile = {
+  name: "Mohammed Lahoua",
+  role: "AI & Data Science",
+  headline: "I build systems that turn raw data into decisions.",
+  intro:
+    "Master's student in Intelligent Processing Systems in Rabat, working across computer vision, machine learning and data engineering. Looking for a PFE internship.",
+  about: [
+    "I'm studying Intelligent Processing Systems at the Faculty of Science in Rabat, after a Bachelor's in Big Data and AI and a DUT in Computer Systems and Networks.",
+    "That mix lets me work end to end: design the database, build the pipeline, train the model and put it into a working application.",
+  ],
+  // Add a photo later: put it in the "public" folder and write "/photo.jpg" here.
+  photo: "",
+  email: "mohamedlahoua178@gmail.com",
+  github: "https://github.com/m-lahoua",
+  linkedin: "https://www.linkedin.com/in/m-lahoua/",
+};
+
+export const featured = [
+  {
+    title: "Arabic Sign Language Recognition",
+    summary:
+      "Real-time recognition of 45 Arabic sign classes from a webcam, using a 108-feature description of hand geometry and a Random Forest classifier.",
+    result:
+      "99.89% baseline accuracy on 2,250 images. Cross-person testing showed a drop to 53% on unseen signers, so I proposed a user-enrollment step.",
+    tags: ["Python", "OpenCV", "MediaPipe", "scikit-learn"],
+    link: "https://github.com/m-lahoua/MediaPipe-Arabic-Sign-Language-Classifier",
+  },
+  {
+    title: "Library Management & Business Intelligence",
+    summary:
+      "Merged French and Arabic university library catalogs into one normalized database, with a web app for daily operations and an analytics dashboard.",
+    result: "About 25,000 books, 10 tables in 3NF and 7 key indicators.",
+    tags: ["Python", "Flask", "SQLite", "ETL"],
+    link: "https://github.com/m-lahoua/sigb-library-bi",
+  },
+  {
+    title: "Digital Workspace (ENT)",
+    summary:
+      "A digital work environment for EST Salé: course files, announcements, real-time messaging and email notifications, built as microservices.",
+    result: "Role-based access and an AI assistant that runs locally, with no external AI API.",
+    tags: ["FastAPI", "React", "Keycloak", "MinIO", "Docker", "Ollama"],
+    link: "https://github.com/m-lahoua/Digital-Work-Space",
+  },
+];
+
+export const others = [
+  {
+    title: "Bank Loan Prediction",
+    summary:
+      "Compared Logistic Regression, Random Forest and XGBoost, handled class imbalance with SMOTE and deployed the model as a web app. Peak accuracy 78.9%.",
+    tags: ["scikit-learn", "XGBoost", "Flask"],
+    link: "https://github.com/m-lahoua/Predictive-Model-for-Bank-Loans_v2",
+  },
+  {
+    title: "LinkedIn Profiles Data Warehouse",
+    summary:
+      "Built a data warehouse of LinkedIn profiles from Rabat: cleaned and loaded the data with Talend into a PostgreSQL star schema, analyzed it with SQL and visualized it in Tableau.",
+    tags: ["Talend", "PostgreSQL", "SQL", "Tableau"],
+    link: "",
+  },
+  {
+    title: "Smart Traffic Light",
+    summary:
+      "Raspberry Pi 4 prototype that adapts two-lane signal phases to activity detected by motion sensors.",
+    tags: ["Raspberry Pi", "Python", "IoT"],
+    link: "https://github.com/m-lahoua/Smart_Traffic_Light",
+  },
+  {
+    title: "Enterprise VoIP Network",
+    summary:
+      "Four-department voice and data network simulated in Packet Tracer, with VLANs, OSPF and IP telephony on 80 phones.",
+    tags: ["Cisco", "VoIP", "OSPF"],
+    link: "https://github.com/m-lahoua/ICT-VoIP-Peering-Architecture",
+  },
+];
+
+export const skills = [
+  { group: "AI & Machine Learning", items: ["Computer Vision", "Feature Engineering", "scikit-learn", "XGBoost", "OpenCV", "MediaPipe"] },
+  { group: "Data", items: ["ETL pipelines", "Data warehousing", "Talend", "Power BI", "Pandas", "NumPy"] },
+  { group: "Databases", items: ["SQL", "PostgreSQL", "SQLite", "MongoDB", "MinIO"] },
+  { group: "Programming & Tools", items: ["Python", "Flask", "Linux", "Docker", "Keycloak", "Git"] },
+];
+
+export const timeline = [
+  { when: "2025 – 2027", title: "Master's in Intelligent Processing Systems", where: "Faculty of Science, Rabat" },
+  { when: "2024 – 2025", title: "Bachelor's in Big Data and Artificial Intelligence", where: "EST Salé" },
+  { when: "May – Jun 2024", title: "Technical Support & Network Intern", where: "Substancium (Holding Al Omrane)" },
+  { when: "Jun 2023", title: "Technical Support Intern", where: "Substancium (Haut-Commissariat au Plan)" },
+  { when: "2022 – 2024", title: "DUT in Computer Systems and Networks", where: "EST Salé" },
+];
+
+export const certifications = [
+  { issuer: "IBM", items: ["Deep Learning Essentials", "Data Visualization with Python", "Applied Data Science (Level 2)", "SQL and Relational Databases 101", "Machine Learning with Python"] },
+  { issuer: "Cisco", items: ["Introduction to IoT", "Introduction to Cybersecurity", "Python Essentials 1"] },
+];
+
+export const languages = "Arabic (native), English (C2, EF SET), French (intermediate)";
