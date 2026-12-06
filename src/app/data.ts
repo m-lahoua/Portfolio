@@ -2,12 +2,12 @@
 
 export const profile = {
   name: "Mohammed Lahoua",
-  role: "Data Engineering & Analytics",
-  headline: "I turn messy data into clear, reliable insights.",
+  role: "AI, Data Engineering & Analytics",
+  headline: "I turn messy data into clear insights and working AI models.",
   intro:
-    "Master's student in Rabat building ETL pipelines, data warehouses and analytics dashboards. Looking for a PFE internship in data engineering or data analysis.",
+    "Master's student who builds ETL pipelines and data warehouses, engineers clean features, and uses them for analytics dashboards and machine learning models. Looking for a PFE internship in AI, data engineering or data analysis.",
   about: [
-    "I'm studying Intelligent Processing Systems at the Faculty of Science in Rabat, after a Bachelor's in Big Data and AI and a DUT in Computer Systems and Networks.",
+    "I'm studying Intelligent Processing Systems speciality AI & Data Science at the Faculty of Science in Rabat, after a Bachelor's in Big Data and AI and a DUT in Computer Systems and Networks.",
     "I enjoy the whole data journey: cleaning raw sources, modeling the database, building the pipeline and presenting results people can use. I also work with machine learning and computer vision.",
   ],
   // Add a photo later: put it in the "public" folder and write "/photo.jpg" here.

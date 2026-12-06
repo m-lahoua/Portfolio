@@ -116,3 +116,52 @@ footer.wrap { padding-block: 32px; border-top: 1px solid var(--line); }
 .modal::backdrop { background: rgb(20 22 35 / 0.82); }
 .modal img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 88vh; object-fit: contain; border-radius: 12px; }
 .modal .close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #1d2524; cursor: pointer; }
+
+/* ---------- Pipeline additions ---------- */
+.pipeline .edge { stroke: var(--line); stroke-width: 1.3; }
+.pipeline .neuron { fill: var(--tone); animation: glow 2.2s ease-in-out infinite alternate; }
+.pipeline .label { fill: var(--tone); font-size: 14px; font-weight: 700; }
+@keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; color: var(--ink); font-size: .85rem; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.nav nav > * { white-space: nowrap; }
+
+/* ---------- Dark neon theme (active when <html data-theme="dark">) ---------- */
+:root[data-theme="dark"] {
+  --bg: #0a0b14; --card: #11132b; --ink: #e9ecff; --muted: #9ea4cf; --line: #2a2e5c;
+  --accent: #8b7bff; --soft: #1a1d3d; --tone: #8b7bff; --tint: rgb(139 123 255 / .14);
+}
+[data-theme="dark"] :is(.c1, .grid > :nth-child(4n + 1), .feature:nth-of-type(1)) { --tone: #8b7bff; --tint: rgb(139 123 255 / .14); }
+[data-theme="dark"] :is(.c2, .grid > :nth-child(4n + 2), .feature:nth-of-type(2)) { --tone: #22d3ee; --tint: rgb(34 211 238 / .12); }
+[data-theme="dark"] :is(.c3, .grid > :nth-child(4n + 3), .feature:nth-of-type(3)) { --tone: #ff5c8a; --tint: rgb(255 92 138 / .13); }
+[data-theme="dark"] :is(.c4, .grid > :nth-child(4n + 4)) { --tone: #fbbf24; --tint: rgb(251 191 36 / .12); }
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgb(139 123 255 / .18), transparent 60%),
+    radial-gradient(700px 500px at -5% 35%, rgb(34 211 238 / .10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="dark"] h1 {
+  background: linear-gradient(100deg, #fff 30%, #8b7bff 65%, #22d3ee);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgb(139 123 255 / .45));
+}
+[data-theme="dark"] .card {
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tone) 22%, transparent), inset 0 0 22px color-mix(in srgb, var(--tone) 8%, transparent);
+  transition: box-shadow .25s;
+}
+[data-theme="dark"] .card:hover {
+  box-shadow: 0 0 36px color-mix(in srgb, var(--tone) 42%, transparent), inset 0 0 22px color-mix(in srgb, var(--tone) 10%, transparent);
+}
+[data-theme="dark"] .tags li { border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); }
+[data-theme="dark"] .button { color: #0a0b14; box-shadow: 0 0 22px rgb(139 123 255 / .55); }
+[data-theme="dark"] .button.ghost { color: var(--accent); box-shadow: none; }
+[data-theme="dark"] .photo { border-color: var(--accent); }
+[data-theme="dark"] .pipeline :is(.node, .bar, .neuron) { filter: drop-shadow(0 0 6px var(--tone)); }
+[data-theme="dark"] .pipeline .flow { filter: drop-shadow(0 0 4px var(--accent)); }
+[data-theme="dark"] .pipeline .edge { stroke: var(--muted); opacity: .4; }

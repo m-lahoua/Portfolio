@@ -1,28 +1,35 @@
 import { profile, featured, others, skills, timeline, certifications, languages } from "./data";
 import ImageModal from "./ImageModal";
 import { cacheLife } from "next/cache";
+import ThemeToggle from "./ThemeToggle";
 
-// Animated data pipeline: sources -> transform -> warehouse -> dashboard.
+// Animated pipeline: sources -> clean & engineer -> analytics AND AI models.
 function Pipeline() {
   const flows = [
-    "M70 62 C70 100 180 90 180 122",
-    "M180 62 L180 122",
-    "M290 62 C290 100 180 90 180 122",
-    "M180 170 L180 208",
-    "M180 256 L180 288",
+    "M70 62 C70 95 180 85 180 120",
+    "M180 62 L180 120",
+    "M290 62 C290 95 180 85 180 120",
+    "M180 160 C180 185 95 175 95 205",
+    "M180 160 C180 185 265 175 265 205",
+    "M95 245 L95 290",
+    "M265 245 L265 290",
   ];
   const boxes = [
     { x: 25, y: 22, w: 90, label: "CSV", tone: "c2" },
     { x: 135, y: 22, w: 90, label: "Excel", tone: "c3" },
     { x: 245, y: 22, w: 90, label: "SQL", tone: "c4" },
-    { x: 100, y: 126, w: 160, label: "Transform", tone: "c1" },
-    { x: 100, y: 212, w: 160, label: "Warehouse", tone: "c2" },
+    { x: 85, y: 120, w: 190, label: "Clean & engineer", tone: "c1" },
+    { x: 20, y: 205, w: 150, label: "Warehouse", tone: "c2" },
+    { x: 190, y: 205, w: 150, label: "Features", tone: "c3" },
   ];
-  const bars = [30, 48, 38, 66, 54, 80];
+  const bars = [26, 42, 34, 56, 68];
   const tones = ["c1", "c2", "c3", "c4"];
+  // Little neural network: three columns of neurons.
+  const xs = [215, 265, 315];
+  const ys = [[312, 340, 368], [310, 333, 356, 379], [325, 355]];
 
   return (
-    <svg className="pipeline" viewBox="0 0 360 410" role="img" aria-label="Data pipeline from sources to dashboard">
+    <svg className="pipeline" viewBox="0 0 360 440" role="img" aria-label="Data pipeline: raw sources are cleaned and engineered, then used for analytics dashboards and to train AI models">
       {flows.map((d) => <path key={d} className="flow" d={d} />)}
       {boxes.map((b) => (
         <g key={b.label} className={b.tone}>
@@ -30,11 +37,27 @@ function Pipeline() {
           <text x={b.x + b.w / 2} y={b.y + 25}>{b.label}</text>
         </g>
       ))}
-      <rect className="screen" x={60} y={292} width={240} height={104} rx={16} />
+      <rect className="screen" x={20} y={290} width={150} height={100} rx={16} />
+      <rect className="screen" x={190} y={290} width={150} height={100} rx={16} />
       {bars.map((h, i) => (
-        <rect key={i} className={`bar ${tones[i % 4]}`} x={84 + i * 34} y={384 - h} width={22} height={h} rx={5}
+        <rect key={i} className={`bar ${tones[i % 4]}`} x={38 + i * 26} y={380 - h} width={16} height={h} rx={4}
           style={{ animationDelay: `${i * 180}ms` }} />
       ))}
+      {ys.slice(0, -1).flatMap((col, a) =>
+        col.flatMap((y1, i) =>
+          ys[a + 1].map((y2, j) => (
+            <line key={`${a}-${i}-${j}`} className="edge" x1={xs[a]} y1={y1} x2={xs[a + 1]} y2={y2} />
+          ))
+        )
+      )}
+      {ys.flatMap((col, a) =>
+        col.map((y, i) => (
+          <circle key={`${a}-${i}`} className={`neuron ${tones[(a + i) % 4]}`} cx={xs[a]} cy={y} r={6}
+            style={{ animationDelay: `${(a * 3 + i) * 150}ms` }} />
+        ))
+      )}
+      <text className="label c1" x={95} y={420}>Analytics</text>
+      <text className="label c3" x={265} y={420}>AI models</text>
     </svg>
   );
 }
@@ -74,6 +97,7 @@ export default function Home() {
             <a href="#skills">Skills</a>
             <a href="#journey">Journey</a>
             <a href="#contact">Contact</a>
+            <ThemeToggle />
           </nav>
         </div>
       </header>

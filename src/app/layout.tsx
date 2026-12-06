@@ -9,9 +9,9 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" }
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const siteUrl = host ? `https://${host}` : "http://localhost:3000";
 
-const title = "Mohammed Lahoua | Data Engineering & Analytics";
+const title = "Mohammed Lahoua | AI, Data Engineering & Analytics";
 const description =
-  "Portfolio of Mohammed Lahoua, Master's student in Rabat building ETL pipelines, data warehouses and dashboards. Looking for a PFE internship.";
+  "Portfolio of Mohammed Lahoua, Master's student in Rabat building ETL pipelines, data warehouses, dashboards and machine learning models. Looking for a PFE internship in AI, data engineering or data analysis.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,8 +25,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme")||"light";document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
