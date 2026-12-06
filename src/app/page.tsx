@@ -1,4 +1,6 @@
 import { profile, featured, others, skills, timeline, certifications, languages } from "./data";
+import ImageModal from "./ImageModal";
+import { cacheLife } from "next/cache";
 
 // Animated data pipeline: sources -> transform -> warehouse -> dashboard.
 function Pipeline() {
@@ -37,8 +39,6 @@ function Pipeline() {
   );
 }
 
-const CURRENT_YEAR = new Date().getFullYear();
-
 function Tags({ items }: { items: string[] }) {
   return (
     <ul className="tags">
@@ -54,6 +54,12 @@ function CodeLink({ href, title }: { href: string; title: string }) {
       View on GitHub →
     </a>
   );
+}
+
+async function CurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
 }
 
 export default function Home() {
@@ -116,7 +122,7 @@ export default function Home() {
           {featured.map((p) => (
             <article key={p.title} className="card feature reveal">
               <div className="shot">
-                {p.image ? <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" /> : <span>{p.title}</span>}
+                                {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
               </div>
               <div className="body">
                 <h3>{p.title}</h3>
@@ -190,7 +196,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="wrap muted"> {CURRENT_YEAR} {profile.name} </footer>
+      <footer className="wrap muted">© <CurrentYear /> {profile.name}</footer>
     </>
   );
 }

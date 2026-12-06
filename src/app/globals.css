@@ -109,3 +109,10 @@ footer.wrap { padding-block: 32px; border-top: 1px solid var(--line); }
   html { scroll-behavior: auto; }
   *, .reveal { animation: none !important; transition: none !important; }
 }
+
+.shot { position: relative; }
+.zoom { position: absolute; inset: 0; cursor: zoom-in; }
+.modal { margin: auto; padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; cursor: zoom-out; }
+.modal::backdrop { background: rgb(20 22 35 / 0.82); }
+.modal img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 88vh; object-fit: contain; border-radius: 12px; }
+.modal .close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #1d2524; cursor: pointer; }

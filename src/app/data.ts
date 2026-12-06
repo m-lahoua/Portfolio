@@ -11,7 +11,7 @@ export const profile = {
     "I enjoy the whole data journey: cleaning raw sources, modeling the database, building the pipeline and presenting results people can use. I also work with machine learning and computer vision.",
   ],
   // Add a photo later: put it in the "public" folder and write "/photo.jpg" here.
-  photo: "",
+  photo: "/Photos/photo.jpg",
   email: "mohamedlahoua178@gmail.com",
   github: "https://github.com/m-lahoua",
   linkedin: "https://www.linkedin.com/in/m-lahoua/",
@@ -24,8 +24,8 @@ export const featured = [
       "Merged French and Arabic university library catalogs into one normalized database, with a web app for daily operations and an analytics dashboard.",
     result: "About 25,000 books, 10 tables in 3NF and 7 key indicators.",
     tags: ["Python", "Flask", "SQLite", "ETL"],
-    // Put the file in public/projects and write "/projects/library.png"
-    image: "",
+    // Put the file in public/Photos and write "/Photos/SIGB.png"
+    image: "/Photos/SIGB.png",
     link: "https://github.com/m-lahoua/sigb-library-bi",
   },
   {
@@ -34,7 +34,7 @@ export const featured = [
       "A digital work environment for EST Salé: course files, announcements, real-time messaging and email notifications, built as microservices.",
     result: "Role-based access and an AI assistant that runs locally, with no external AI API.",
     tags: ["FastAPI", "React", "Keycloak", "MinIO", "Docker", "Ollama"],
-    image: "",
+    image: "/Photos/ENT.jpg",
     link: "https://github.com/m-lahoua/Digital-Work-Space",
   },
   {
@@ -44,7 +44,7 @@ export const featured = [
     result:
       "99.89% baseline accuracy on 2,250 images. Cross-person testing showed a drop to 53% on unseen signers, so I proposed a user-enrollment step.",
     tags: ["Python", "OpenCV", "MediaPipe", "scikit-learn"],
-    image: "",
+    image: "/Photos/ASLR.jpg",
     link: "https://github.com/m-lahoua/MediaPipe-Arabic-Sign-Language-Classifier",
   },
 ];
