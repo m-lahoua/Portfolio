@@ -38,6 +38,7 @@ section.wrap { padding-block: 64px; }
 
 .hero { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 40px; min-height: 78vh; }
 .role { color: var(--accent); font-weight: 600; }
+.status { display: inline-block; margin: 4px 0 8px; padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; font-size: .9rem; color: var(--accent); }
 .intro { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px 12px; }
 .button { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 999px; padding: 11px 22px; font-weight: 600; transition: transform .2s; }

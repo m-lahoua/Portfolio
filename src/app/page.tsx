@@ -120,6 +120,7 @@ export default function Home() {
         <section className="wrap hero">
           <div>
             <p className="role">{profile.role}</p>
+            <p className="status">{profile.status}</p>
             <h1>{profile.headline}</h1>
             <p className="intro">{profile.intro}</p>
             <div className="actions">

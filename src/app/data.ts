@@ -3,6 +3,7 @@
 export const profile = {
   name: "Mohammed Lahoua",
   role: "AI, Data Engineering & Analytics",
+  status: "Seeking a PFE internship . Rabat, Morocco",
   headline: "I turn messy data into clear insights and working AI models.",
   intro:
     "Master's student who builds ETL pipelines and data warehouses, engineers clean features, and uses them for analytics dashboards and machine learning models. Looking for a PFE internship in AI, data engineering or data analysis.",
