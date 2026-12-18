@@ -96,6 +96,7 @@ export default function Home() {
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#journey">Journey</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
             <ThemeToggle />
           </nav>
@@ -144,20 +145,22 @@ export default function Home() {
 
         <section id="projects" className="wrap">
           <h2>Projects</h2>
-          {featured.map((p) => (
-            <article key={p.title} className="card feature reveal">
-              <div className="shot">
-                                {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
-              </div>
-              <div className="body">
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <Tags items={p.tags} />
-                <p className="result">{p.result}</p>
-                <CodeLink href={p.link} title={p.title} />
-              </div>
-            </article>
-          ))}
+          <div className="grid featured">
+            {featured.map((p) => (
+              <article key={p.title} className="card feature reveal">
+                <div className="shot">
+                                  {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
+                </div>
+                <div className="body">
+                  <h3>{p.title}</h3>
+                  <p>{p.summary}</p>
+                  <Tags items={p.tags} />
+                  <p className="result">{p.result}</p>
+                  <CodeLink href={p.link} title={p.title} />
+                </div>
+              </article>
+            ))}
+          </div>
           <div className="grid">
             {others.map((p) => (
               <article key={p.title} className="card reveal">
@@ -197,7 +200,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className="wrap reveal">
+        <section id="certifications" className="wrap reveal">
           <h2>Certifications</h2>
           <div className="grid">
             {certifications.map((c) => (

@@ -166,3 +166,12 @@ footer.wrap { padding-block: 32px; border-top: 1px solid var(--line); }
 [data-theme="dark"] .pipeline :is(.node, .bar, .neuron) { filter: drop-shadow(0 0 6px var(--tone)); }
 [data-theme="dark"] .pipeline .flow { filter: drop-shadow(0 0 4px var(--accent)); }
 [data-theme="dark"] .pipeline .edge { stroke: var(--muted); opacity: .4; }
+
+/* ---------- Projects: wide 2x2 grids ---------- */
+#projects { width: min(1600px, 100% - 48px); }
+.featured { margin-bottom: 20px; }
+.featured .feature {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  margin-bottom: 0;
+}
