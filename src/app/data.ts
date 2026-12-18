@@ -24,17 +24,27 @@ export const featured = [
     summary:
       "Merged French and Arabic university library catalogs into one normalized database, with a web app for daily operations and an analytics dashboard.",
     result: "About 25,000 books, 10 tables in 3NF and 7 key indicators.",
-    tags: ["Python", "Flask", "SQLite", "ETL"],
+    tags: ["Python", "PowerBI", "SQLite", "ETL"],
     // Put the file in public/Photos and write "/Photos/SIGB.png"
     image: "/Photos/SIGB.png",
     link: "https://github.com/m-lahoua/sigb-library-bi",
+  },
+  {
+    title: "Bilingual Course Search & QA",
+    summary:
+      "Semantic search and extractive question answering in French and English across 8 semesters of course materials, built with Multilingual E5-base, XLM-RoBERTa and FastAPI.",
+    result:
+      "14,166 passages from 604 files (13 recovered via OCR). E5-base reached 0.683 test MRR (0.875 val R@5), with 62.5% end-to-end answer containment.",
+    tags: ["NLP", "PyTorch", "Transformers", "OCR", "spaCy"],
+    image: "/Photos/NLP.png",
+    link: "https://github.com/m-lahoua/academic-semantic-qa",
   },
   {
     title: "Digital Workspace (ENT)",
     summary:
       "A digital work environment for EST Salé: course files, announcements, real-time messaging and email notifications, built as microservices.",
     result: "Role-based access and an AI assistant that runs locally, with no external AI API.",
-    tags: ["FastAPI", "React", "Keycloak", "MinIO", "Docker", "Ollama"],
+    tags: ["FastAPI", "PostgreSQL", "Keycloak", "MinIO", "Docker", "Ollama"],
     image: "/Photos/ENT.jpg",
     link: "https://github.com/m-lahoua/Digital-Work-Space",
   },
