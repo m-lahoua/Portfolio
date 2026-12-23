@@ -127,15 +127,19 @@ export default function Home() {
             <div className="actions">
               <a className="button" href="#projects">See my projects</a>
               <a className="button ghost" href="#contact">Contact me</a>
+              <a className="button" href="/Resume-Mohammed-Lahoua.pdf" target="_blank" rel="noopener noreferrer">See My Resume</a>
             </div>
           </div>
           <Pipeline />
         </section>
 
+
         <section id="about" className="wrap about reveal">
+          {/*
           <div className="photo">
             {profile.photo ? <img src={profile.photo} alt={profile.name} /> : <span>Photo</span>}
           </div>
+          */}
           <div>
             <h2>About me</h2>
             {profile.about.map((p) => <p key={p}>{p}</p>)}
@@ -143,13 +147,14 @@ export default function Home() {
           </div>
         </section>
 
+
         <section id="projects" className="wrap">
           <h2>Projects</h2>
           <div className="grid featured">
             {featured.map((p) => (
               <article key={p.title} className="card feature reveal">
                 <div className="shot">
-                                  {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
+                  {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
                 </div>
                 <div className="body">
                   <h3>{p.title}</h3>
@@ -222,7 +227,7 @@ export default function Home() {
           </div>
           <p>{profile.email}</p>
         </section>
-      </main>
+      </main >
 
       <footer className="wrap muted">© <CurrentYear /> {profile.name}</footer>
     </>

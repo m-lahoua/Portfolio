@@ -94,7 +94,7 @@ export const others = [
 export const skills = [
   { group: "Data", items: ["ETL pipelines", "Data warehousing", "Talend", "Power BI", "Tableau", "Pandas", "NumPy"] },
   { group: "Databases", items: ["SQL", "PostgreSQL", "SQLite", "MongoDB", "MinIO"] },
-  { group: "AI & Machine Learning", items: ["Computer Vision", "Feature Engineering", "scikit-learn", "XGBoost", "OpenCV", "MediaPipe"] },
+  { group: "AI & Machine Learning", items: ["Computer Vision", "NLP", "Feature Engineering", "scikit-learn", "XGBoost", "OpenCV", "MediaPipe"] },
   { group: "Programming & Tools", items: ["Python", "Flask", "Linux", "Docker", "Keycloak", "Git"] },
 ];
 
