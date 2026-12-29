@@ -1,65 +1,25 @@
+import Image from "next/image";
+import portrait from "../../public/Photos/portrait.png";
 import { profile, featured, others, skills, timeline, certifications, languages } from "./data";
+import EmailLink from "./EmailLink";
 import ImageModal from "./ImageModal";
 import { cacheLife } from "next/cache";
 import ThemeToggle from "./ThemeToggle";
 
-// Animated pipeline: sources -> clean & engineer -> analytics AND AI models.
-function Pipeline() {
-  const flows = [
-    "M70 62 C70 95 180 85 180 120",
-    "M180 62 L180 120",
-    "M290 62 C290 95 180 85 180 120",
-    "M180 160 C180 185 95 175 95 205",
-    "M180 160 C180 185 265 175 265 205",
-    "M95 245 L95 290",
-    "M265 245 L265 290",
-  ];
-  const boxes = [
-    { x: 25, y: 22, w: 90, label: "CSV", tone: "c2" },
-    { x: 135, y: 22, w: 90, label: "Excel", tone: "c3" },
-    { x: 245, y: 22, w: 90, label: "SQL", tone: "c4" },
-    { x: 85, y: 120, w: 190, label: "Clean & engineer", tone: "c1" },
-    { x: 20, y: 205, w: 150, label: "Warehouse", tone: "c2" },
-    { x: 190, y: 205, w: 150, label: "Features", tone: "c3" },
-  ];
-  const bars = [26, 42, 34, 56, 68];
-  const tones = ["c1", "c2", "c3", "c4"];
-  // Little neural network: three columns of neurons.
-  const xs = [215, 265, 315];
-  const ys = [[312, 340, 368], [310, 333, 356, 379], [325, 355]];
+import PointCloud from "./PointCloud";
 
-  return (
-    <svg className="pipeline" viewBox="0 0 360 440" role="img" aria-label="Data pipeline: raw sources are cleaned and engineered, then used for analytics dashboards and to train AI models">
-      {flows.map((d) => <path key={d} className="flow" d={d} />)}
-      {boxes.map((b) => (
-        <g key={b.label} className={b.tone}>
-          <rect className="node" x={b.x} y={b.y} width={b.w} height={40} rx={12} />
-          <text x={b.x + b.w / 2} y={b.y + 25}>{b.label}</text>
-        </g>
-      ))}
-      <rect className="screen" x={20} y={290} width={150} height={100} rx={16} />
-      <rect className="screen" x={190} y={290} width={150} height={100} rx={16} />
-      {bars.map((h, i) => (
-        <rect key={i} className={`bar ${tones[i % 4]}`} x={38 + i * 26} y={380 - h} width={16} height={h} rx={4}
-          style={{ animationDelay: `${i * 180}ms` }} />
-      ))}
-      {ys.slice(0, -1).flatMap((col, a) =>
-        col.flatMap((y1, i) =>
-          ys[a + 1].map((y2, j) => (
-            <line key={`${a}-${i}-${j}`} className="edge" x1={xs[a]} y1={y1} x2={xs[a + 1]} y2={y2} />
-          ))
-        )
-      )}
-      {ys.flatMap((col, a) =>
-        col.map((y, i) => (
-          <circle key={`${a}-${i}`} className={`neuron ${tones[(a + i) % 4]}`} cx={xs[a]} cy={y} r={6}
-            style={{ animationDelay: `${(a * 3 + i) * 150}ms` }} />
-        ))
-      )}
-      <text className="label c1" x={95} y={420}>Analytics</text>
-      <text className="label c3" x={265} y={420}>AI models</text>
-    </svg>
-  );
+const cvUrl = "/Resume-Mohammed-Lahoua.pdf";
+
+const skillIcons = {
+  pipeline: "M2 3h6v6H2z M16 15h6v6h-6z M8 6h5v12h3 M2 15h6v6H2z M8 18h5",
+  network: "M12 2a3 3 0 1 0 .01 0 M5 15a3 3 0 1 0 .01 0 M19 15a3 3 0 1 0 .01 0 M11 8l-5 7m7-7 5 7M8 18h8",
+  database: "M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0 M3 6v12a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0",
+  code: "m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18",
+  chart: "M3 3v18h18M8 16v-5m5 5V4m5 12V8",
+};
+
+function Arrow() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>;
 }
 
 function Tags({ items }: { items: string[] }) {
@@ -74,7 +34,7 @@ function CodeLink({ href, title }: { href: string; title: string }) {
   if (!href) return null;
   return (
     <a className="code-link" href={href} target="_blank" rel="noreferrer" aria-label={`${title} on GitHub`}>
-      View on GitHub →
+      View on GitHub <Arrow />
     </a>
   );
 }
@@ -88,22 +48,29 @@ async function CurrentYear() {
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#top">Skip to content</a>
       <header className="nav">
         <div className="wrap">
-          <a href="#top" className="brand">{profile.name}</a>
-          <nav>
+          <a href="#top" className="brand" aria-label={profile.name}>
+            <svg width="52" height="32" viewBox="0 0 52 32" fill="currentColor" aria-hidden="true">
+              <path d="M0 29 7 3h6l5 13L30 3h6l-7 26h-6l4-15-11 12-5-12-4 15zm33 0 7-26h6l-5.5 20H52l-1.6 6z" />
+            </svg>
+          </a>
+          <nav aria-label="Main">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#journey">Journey</a>
             <a href="#certifications">Certifications</a>
-            <a href="#contact">Contact</a>
-            <ThemeToggle />
           </nav>
+          <div className="tools">
+            <ThemeToggle />
+            <a href="#contact">Contact <Arrow /></a>
+          </div>
         </div>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         {/* Tells search engines who this page is about. */}
         <script
           type="application/ld+json"
@@ -120,85 +87,111 @@ export default function Home() {
         />
         <section className="wrap hero">
           <div>
-            <p className="role">{profile.role}</p>
             <p className="status">{profile.status}</p>
-            <h1>{profile.headline}</h1>
+            <h1>{profile.name}<span>.</span></h1>
+            <p className="role">{profile.headline}</p>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
-              <a className="button" href="#projects">See my projects</a>
-              <a className="button ghost" href="#contact">Contact me</a>
-              <a className="button" href="/Resume-Mohammed-Lahoua.pdf" target="_blank" rel="noopener noreferrer">See My Resume</a>
+              <a className="button" href="#projects">Explore projects <Arrow /></a>
+              <div className="cv-actions">
+                <a className="button ghost" href={cvUrl} target="_blank" rel="noopener noreferrer" aria-label="View CV (opens in a new tab)">View CV <Arrow /></a>
+                <a className="button ghost cv-download" href={cvUrl} download aria-label="Download CV" title="Download CV">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>
+                </a>
+              </div>
             </div>
           </div>
-          <Pipeline />
+          <PointCloud />
+          <div className="hero-footer">
+            <div className="social">
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+              <a href={`mailto:${profile.email}`}>Email <Arrow /></a>
+            </div>
+            <span>Temara, Morocco</span>
+          </div>
         </section>
 
 
         <section id="about" className="wrap about reveal">
-          {/*
-          <div className="photo">
-            {profile.photo ? <img src={profile.photo} alt={profile.name} /> : <span>Photo</span>}
-          </div>
-          */}
+          <figure className="portrait">
+            <Image src={portrait} alt={profile.name} sizes="(max-width: 460px) 90vw, (max-width: 900px) 410px, (max-width: 1400px) 37vw, 513px" placeholder="blur" />
+            <figcaption>Based in Temara, Morocco</figcaption>
+          </figure>
           <div>
-            <h2>About me</h2>
+            <h2>About me<span>.</span></h2>
             {profile.about.map((p) => <p key={p}>{p}</p>)}
-            <p className="muted">{languages}</p>
+            <dl className="languages" aria-label="Languages">
+              {languages.map(({ name, level }) => (
+                <div key={name}><dt>{name}</dt><dd>{level}</dd></div>
+              ))}
+            </dl>
           </div>
         </section>
 
 
         <section id="projects" className="wrap">
-          <h2>Projects</h2>
-          <div className="grid featured">
-            {featured.map((p) => (
-              <article key={p.title} className="card feature reveal">
-                <div className="shot">
-                  {p.image ? <ImageModal src={p.image} alt={`${p.title} screenshot`} /> : <span>{p.title}</span>}
-                </div>
-                <div className="body">
+          <h2>Featured projects<span>.</span></h2>
+          <div className="featured">
+            {featured.map((p, index) => (
+              <article key={p.title} className="feature reveal">
+                <div className="project-copy">
+                  <p className="category">{String(index + 1).padStart(2, "0")} &nbsp;/&nbsp; {p.category}</p>
                   <h3>{p.title}</h3>
-                  <p>{p.summary}</p>
+                  <p className="muted">{p.summary}</p>
+                  <dl className="metrics">
+                    {p.metrics.map(({ value, label }) => (
+                      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                    ))}
+                  </dl>
+                  {p.note && <p className="finding">{p.note}</p>}
                   <Tags items={p.tags} />
-                  <p className="result">{p.result}</p>
                   <CodeLink href={p.link} title={p.title} />
                 </div>
+                <ImageModal src={p.image} alt={`${p.title} screenshot`} />
               </article>
             ))}
           </div>
-          <div className="grid">
+          <div className="archive">
+            <h2>More projects</h2>
             {others.map((p) => (
-              <article key={p.title} className="card reveal">
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <Tags items={p.tags} />
-                <CodeLink href={p.link} title={p.title} />
-              </article>
+              <details key={p.title}>
+                <summary>{p.title}</summary>
+                <div>
+                  <p className="muted">{p.summary}</p>
+                  <Tags items={p.tags} />
+                  <CodeLink href={p.link} title={p.title} />
+                </div>
+              </details>
             ))}
           </div>
         </section>
 
         <section id="skills" className="wrap reveal">
-          <h2>Skills</h2>
-          <div className="grid">
-            {skills.map((s) => (
-              <div key={s.group} className="card">
-                <h3>{s.group}</h3>
-                <Tags items={s.items} />
-              </div>
-            ))}
-          </div>
+          <h2>Skills<span>.</span></h2>
+          {skills.map((s) => (
+            <div key={s.group} className="discipline">
+              <h3>
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={skillIcons[s.icon]} />
+                </svg>
+                {s.group}
+              </h3>
+              <ul>{s.items.map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+          ))}
         </section>
 
         <section id="journey" className="wrap reveal">
-          <h2>Experience & education</h2>
+          <h2>Experience &amp; education<span>.</span></h2>
           <ol className="timeline">
             {timeline.map((t) => (
               <li key={t.title}>
-                <span className="muted">{t.when}</span>
+                <span className="when">{t.when}</span>
                 <div>
+                  <p className="category">{t.kind}</p>
                   <h3>{t.title}</h3>
-                  <p>{t.where}</p>
+                  <p className="muted">{t.where}</p>
                 </div>
               </li>
             ))}
@@ -206,30 +199,44 @@ export default function Home() {
         </section>
 
         <section id="certifications" className="wrap reveal">
-          <h2>Certifications</h2>
-          <div className="grid">
+          <h2>Certifications<span>.</span></h2>
+          <div className="issuers">
             {certifications.map((c) => (
-              <div key={c.issuer} className="card">
+              <div key={c.issuer}>
                 <h3>{c.issuer}</h3>
-                <ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul>{c.items.map(i => <li key={i}>{i}</li>)}</ul>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="wrap contact reveal">
-          <h2>Let&apos;s work together</h2>
-          <p>I&apos;m looking for a PFE in Data Engineering or Data Analysis.</p>
-          <div className="actions">
-            <a className="button" href={`mailto:${profile.email}`}>Email me</a>
-            <a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <a className="button ghost" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+        <section id="contact" className="contact">
+          <svg className="waves" viewBox="0 0 720 500" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+            {Array.from({ length: 48 }, (_, i) => (
+              <path key={i} opacity={.22 + i / 80}
+                d={`M0 ${450-i*3} C250 ${480-i*10} 310 ${65+i*13} 500 ${210+i*4} S680 ${410-i*11} 760 ${50+i*4}`} />
+            ))}
+          </svg>
+          <div className="wrap reveal">
+            <p className="status">{profile.status}</p>
+            <h2>Let’s work<br />together<span>.</span></h2>
+            <p className="muted">I’m looking for a final-year internship in AI, data engineering or analytics.</p>
+            <EmailLink email={profile.email} />
           </div>
-          <p>{profile.email}</p>
         </section>
-      </main >
+      </main>
 
-      <footer className="wrap muted">© <CurrentYear /> {profile.name}</footer>
+      <footer className="wrap muted">
+        <span>© <CurrentYear /> {profile.name}</span>
+        <div className="social">
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+          <a href={cvUrl} target="_blank" rel="noopener noreferrer" aria-label="View CV (opens in a new tab)">CV <Arrow /></a>
+        </div>
+        <a className="back-top" href="#top">Back to top
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>
+        </a>
+      </footer>
     </>
   );
 }
