@@ -57,12 +57,13 @@ export default function PointCloud() {
         points = compact ? trefoil(224, 40) : trefoil(320, 56);
         pointScale = scale;
       }
-      const progress = reduced.matches ? 1 : Math.min(1, (performance.now()-start)/1500);
+      const still = reduced.matches || document.documentElement.dataset.motion === "off";
+      const progress = still ? 1 : Math.min(1, (performance.now()-start)/1500);
       const spread = 6 * (1-progress)**4;
       tiltX += (targetX-tiltX)*.12;
       tiltY += (targetY-tiltY)*.12;
-      const ax = reduced.matches ? 0 : tiltX;
-      const ay = reduced.matches ? 0 : tiltY;
+      const ax = still ? 0 : tiltX;
+      const ay = still ? 0 : tiltY;
       const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
       ctx.clearRect(0,0,size,size);
       ctx.setTransform(size/8,0,0,size/8,size/2,size/2);
@@ -77,13 +78,13 @@ export default function PointCloud() {
         ctx.fillRect(x,y,r,r);
       }
       ctx.resetTransform();
-      if (!reduced.matches && (progress < 1 || Math.abs(targetX-tiltX)+Math.abs(targetY-tiltY) > .001)) schedule();
+      if (!still && (progress < 1 || Math.abs(targetX-tiltX)+Math.abs(targetY-tiltY) > .001)) schedule();
     }
     function schedule() {
       if (visible && !frame) frame = requestAnimationFrame(draw);
     }
     function move(event: PointerEvent) {
-      if (event.pointerType === "touch" || reduced.matches) return;
+      if (event.pointerType === "touch" || reduced.matches || document.documentElement.dataset.motion === "off") return;
       targetX = (event.offsetX/canvas.clientWidth - .5)*.8;
       targetY = (event.offsetY/canvas.clientHeight - .5)*.8;
       schedule();
@@ -100,7 +101,7 @@ export default function PointCloud() {
     const resize = new ResizeObserver(schedule);
     resize.observe(canvas);
     const observer = new MutationObserver(schedule);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-motion"] });
     reduced.addEventListener("change", reset);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerleave", reset);

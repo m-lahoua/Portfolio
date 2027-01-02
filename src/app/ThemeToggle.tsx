@@ -1,11 +1,27 @@
 "use client";
 
 export default function ThemeToggle() {
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    root.dataset.themeSource = "manual";
+    const apply = () => { root.dataset.theme = next; };
     try { localStorage.setItem("theme", next); } catch {}
+    if (!document.startViewTransition || root.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`) },
+        { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => { /* A second toggle can interrupt the transition. */ });
   }
 
   return (

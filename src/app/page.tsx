@@ -5,8 +5,10 @@ import EmailLink from "./EmailLink";
 import ImageModal from "./ImageModal";
 import { cacheLife } from "next/cache";
 import ThemeToggle from "./ThemeToggle";
+import Motion from "./Motion";
 
 import PointCloud from "./PointCloud";
+import { description, siteUrl, title } from "./site";
 
 const cvUrl = "/Resume-Mohammed-Lahoua.pdf";
 
@@ -57,6 +59,7 @@ export default function Home() {
             </svg>
           </a>
           <nav aria-label="Main">
+            <span className="nav-marker" aria-hidden="true" />
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
@@ -64,6 +67,7 @@ export default function Home() {
             <a href="#certifications">Certifications</a>
           </nav>
           <div className="tools">
+            <Motion />
             <ThemeToggle />
             <a href="#contact">Contact <Arrow /></a>
           </div>
@@ -77,18 +81,35 @@ export default function Home() {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: profile.name,
-              jobTitle: profile.role,
-              email: `mailto:${profile.email}`,
-              sameAs: [profile.github, profile.linkedin],
-            }),
+              "@type": "ProfilePage",
+              url: siteUrl,
+              name: title,
+              description,
+              mainEntity: {
+                "@type": "Person",
+                "@id": `${siteUrl}#person`,
+                name: profile.name,
+                url: siteUrl,
+                image: `${siteUrl}Photos/portrait.png`,
+                description: profile.intro,
+                knowsAbout: ["Artificial intelligence", "Data engineering", "Data analytics"],
+                homeLocation: { "@type": "Place", name: "Temara, Morocco" },
+                sameAs: [profile.github, profile.linkedin],
+              },
+            }).replace(/</g, "\\u003c"),
           }}
         />
         <section className="wrap hero">
           <div>
             <p className="status">{profile.status}</p>
-            <h1>{profile.name}<span>.</span></h1>
+            <h1 aria-label={profile.name}>
+              {profile.name.split(" ").map((word, index) => (
+                <span className="name-word" aria-hidden="true" key={word}>
+                  {index > 0 && " "}
+                  {Array.from(word, (letter, i) => <span key={i}>{letter}</span>)}
+                </span>
+              ))}<span className="period" aria-hidden="true">.</span>
+            </h1>
             <p className="role">{profile.headline}</p>
             <p className="intro">{profile.intro}</p>
             <div className="actions">
@@ -104,9 +125,24 @@ export default function Home() {
           <PointCloud />
           <div className="hero-footer">
             <div className="social">
-              <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-              <a href={`mailto:${profile.email}`}>Email <Arrow /></a>
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.64 7.64 0 0 1 4 0c1.52-1.03 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.2c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/>
+                </svg>
+                GitHub <Arrow />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM4.5 9H8v11H4.5ZM6.25 3.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM10 9v11h3.4v-5.5c0-3.4 3.8-3.6 3.8 0V20h3.4v-6.7c0-5.4-5.7-5.6-7.3-2.8V9Z"/>
+                </svg>
+                LinkedIn <Arrow />
+              </a>
+              <a href={`mailto:${profile.email}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+                </svg>
+                Email <Arrow />
+              </a>
             </div>
             <span>Temara, Morocco</span>
           </div>
@@ -141,7 +177,7 @@ export default function Home() {
                   <p className="muted">{p.summary}</p>
                   <dl className="metrics">
                     {p.metrics.map(({ value, label }) => (
-                      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                      <div key={label}><dt>{label}</dt><dd><span className="sr-only">{value}</span><span aria-hidden="true" className="reading">{value}</span></dd></div>
                     ))}
                   </dl>
                   {p.note && <p className="finding">{p.note}</p>}
